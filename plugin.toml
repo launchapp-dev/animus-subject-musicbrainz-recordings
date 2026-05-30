@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-musicbrainz-recordings"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "MusicBrainz recording search subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-musicbrainz-recordings"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "musicbrainz.recording/list",
+  "musicbrainz.recording/get",
+  "musicbrainz.recording/schema",
+  "health/check",
+]
+subject_kinds = ["musicbrainz.recording"]
+
+[[env]]
+key = "MUSICBRAINZ_RECORDING_QUERY"
+description = "Optional MusicBrainz Lucene recording query. Defaults to recording:\"We Will Rock You\" AND arid:0383dadf-2a4e-4d10-a46a-e9e041da8eb3."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RECORDING_ARTIST_MBID"
+description = "Optional MusicBrainz artist MBID filter appended to the recording query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RECORDING_ISRC"
+description = "Optional ISRC filter appended to the recording query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_USER_AGENT"
+description = "Optional meaningful MusicBrainz User-Agent with app and contact information."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_API_URL"
+description = "Optional MusicBrainz API base URL. Defaults to https://musicbrainz.org/ws/2."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RECORDING_LOCAL_QUERY"
+description = "Optional local text query applied to recordings after fetch."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RECORDING_LIMIT"
+description = "Optional maximum recording count from 1 to 100. Defaults to 25."
+required = false
